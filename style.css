@@ -1,0 +1,667 @@
+:root {
+    --primary-color: #059669;
+    --secondary-color: #10b981;
+    --dark-color: #1e293b;
+    --light-bg: #f8fafc;
+    --white: #ffffff;
+    --text-gray: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-color);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* TOP BAR */
+.top-bar {
+    background: linear-gradient(to right, #d40000, #f7eb43, #15f800, #00ffdd);
+    color: white;
+    padding: 8px 0;
+}
+
+.top-bar-content {
+    display: flex;
+    align-items: center;
+}
+
+.top-bar-label {
+    background: rgba(0,0,0,0.7);
+    padding: 4px 15px;
+    border-radius: 20px;
+    margin-right: 15px;
+}
+
+.marquee-container {
+    overflow: hidden;
+    flex: 1;
+}
+
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 18s linear infinite;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* HERO */
+.hero {
+    height: 70vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+    position: relative;
+    color: white;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: transparent;
+    border: 2px solid white;
+}
+
+/* SECTION */
+section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+/* CARD */
+.vm-grid,
+.services-grid,
+.kegiatan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+}
+
+.vm-card,
+.service-card,
+.kegiatan-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.vm-card:hover,
+.service-card:hover,
+.kegiatan-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-icon {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* MAP */
+.info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 15px;
+}
+
+.download-box {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--dark-color);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-text {
+    margin-top: 20px;
+    color: #ffffff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    nav ul{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero h1{
+        font-size: 32px;
+    }
+
+    .info-section{
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================
+   HERO GALERI
+========================= */
+
+.hero-galeri{
+
+    height:50vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)),
+
+    url('assets/img/galeri1.jpg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+}
+
+/* =========================
+   GRID KEGIATAN
+========================= */
+
+.kegiatan-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+
+    margin-top:40px;
+}
+
+/* CARD */
+
+.kegiatan-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.kegiatan-card:hover{
+
+    transform:translateY(-10px);
+}
+
+/* FOTO */
+
+.kegiatan-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+}
+
+/* ISI */
+
+.kegiatan-content{
+
+    padding:25px;
+}
+
+.kegiatan-content h3{
+
+    margin-bottom:15px;
+
+    color:#059669;
+}
+
+.kegiatan-content p{
+
+    color:#475569;
+
+    line-height:1.7;
+
+    margin-bottom:20px;
+}
+
+/* BUTTON DOWNLOAD */
+
+.download-btn{
+
+    display:inline-block;
+
+    padding:12px 20px;
+
+    background:#059669;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    transition:0.3s;
+}
+
+.download-btn:hover{
+
+    background:#047857;
+}
+/* =========================
+   LOGO WEBSITE
+========================= */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    text-decoration:none;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#059669;
+}
+
+/* LOGO KECIL */
+
+.logo-img{
+
+    width:35px;
+
+    height:35px;
+
+    object-fit:contain;
+}
+/* =========================
+   BACKGROUND PUTIH
+========================= */
+
+body{
+
+    background:white;
+}
+
+/* SECTION */
+
+section{
+
+    background:white;
+}
+
+/* INFORMASI DESA */
+
+.info-desa{
+
+    background:white;
+}
+
+/* SEJARAH */
+
+.sejarah-box{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+
+    line-height:1.8;
+}
+
+/* BATAS WILAYAH */
+
+.batas-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+.batas-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* CARD VISI MISI */
+
+.vm-card{
+
+    background:white;
+}
+.maps {
+    padding: 60px 20px;
+    background: #f5f5f5;
+    text-align: center;
+}
+
+.maps h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: #333;
+}
+
+.map-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+/* =========================
+   POTENSI DESA
+========================= */
+
+.sejarah-wrapper{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.sejarah-image{
+    flex: 1;
+}
+
+.potensi-img{
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    display: block;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.sejarah-text{
+    flex: 1;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media screen and (max-width:768px){
+
+    .sejarah-wrapper{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sejarah-image,
+    .sejarah-text{
+        width: 100%;
+    }
+
+    .potensi-img{
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+    }
+
+}
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 900px){
+
+    /* HEADER */
+
+    .nav-container{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul{
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* HERO */
+
+    .hero{
+        height: 60vh;
+        padding: 20px;
+    }
+
+    .hero h1{
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    .hero p{
+        font-size: 16px;
+    }
+
+    .hero-btn{
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+
+    /* SECTION */
+
+    section{
+        padding: 50px 15px;
+    }
+
+    .section-header h2,
+    .section-title{
+        font-size: 28px;
+    }
+
+    /* GRID */
+
+    .vm-grid,
+    .services-grid,
+    .kegiatan-grid,
+    .grid-2,
+    .grid-3,
+    .grid-4{
+        grid-template-columns: 1fr;
+    }
+
+    /* CARD */
+
+    .vm-card,
+    .service-card,
+    .kegiatan-card,
+    .card{
+        padding: 20px;
+    }
+
+    /* FOTO */
+
+    .kegiatan-card img,
+    .potensi-img{
+        height: 250px;
+    }
+
+    /* SEJARAH / POTENSI */
+
+    .sejarah-wrapper{
+        flex-direction: column;
+    }
+
+    .sejarah-image,
+    .sejarah-text{
+        width: 100%;
+    }
+
+    /* MAP */
+
+    .map-container iframe{
+        height: 300px;
+    }
+
+    /* FOOTER */
+
+    footer{
+        padding: 30px 15px;
+    }
+
+    /* LOGO */
+
+    .logo{
+        font-size: 18px;
+    }
+
+    .logo-img{
+        width: 30px;
+        height: 30px;
+    }
+
+    /* MARQUEE */
+
+    .marquee-text{
+        font-size: 14px;
+    }
+}
